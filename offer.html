@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title></title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+<script src="/config.js"></script>
+</head>
+<body class="p2">
+
+<!-- ===== step-1-intro ===== -->
+<div class="page">
+  <div class="wrap">
+    <div class="brand-row"><div class="logo-tile" aria-hidden="true"><img src="/logo.png" alt="">
+    </div></div>
+
+    <section class="hero" id="intro">
+      <div class="pill"><span class="pill-dot"></span><span id="heroPill"></span></div>
+      <h1 class="hero-title"><span class="line-plain" id="heroT1"></span><span class="grad" id="heroT2"></span></h1>
+      <p class="hero-copy" id="heroLead"></p>
+      <div class="info-card">
+        <div class="info-top"><span class="info-label" id="cardLabel"></span><span class="info-status" id="cardStatus"></span></div>
+        <div class="info-rows" id="cardRows"></div>
+      </div>
+      <button type="button" class="btn" id="startBtn"></button>
+    </section>
+  </div>
+</div>
+<!-- ===== /step-1-intro ===== -->
+
+<!-- Quiz card chrome (shared by step-2-question-1 through step-5-question-4, answer-popup, calculating, result-card) -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="qcard" id="qcard" role="dialog" aria-modal="true" aria-labelledby="stepLabel">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="qhead">
+      <div class="qhead-row">
+        <span class="step-label" id="stepLabel"></span>
+        <button class="qclose" type="button" id="qclose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 1 0 5.7 7.11L10.59 12l-4.9 4.89a1 1 0 1 0 1.42 1.42L12 13.41l4.89 4.9a1 1 0 0 0 1.42-1.42L13.41 12l4.9-4.89a1 1 0 0 0-.01-1.4z"/></svg></button>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <div class="qbody">
+
+      <!-- ===== step-2-question-1 ===== -->
+      <!-- ===== step-3-question-2 ===== -->
+      <!-- ===== step-4-question-3 ===== -->
+      <!-- ===== step-5-question-4 ===== -->
+      <!-- These four steps share this slide. quiz.js swaps in the matching question from config.js. -->
+      <div class="slide active" id="slideQ">
+        <div class="q-text" id="qText"></div>
+        <div class="q-sub" id="qSub"></div>
+        <div class="options" id="options"></div>
+
+        <!-- ===== answer-popup ===== -->
+        <div class="confirm" id="confirm" aria-live="polite">
+          <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle class="tick-circle" cx="26" cy="26" r="23"/><path class="tick-check" d="M15 27l8 8 14-16"/></svg>
+          <div><p class="confirm-title" id="confirmTitle"></p><p class="confirm-sub" id="confirmSub"></p></div>
+        </div>
+        <!-- ===== /answer-popup ===== -->
+
+        <button class="btn next" type="button" id="nextBtn" disabled></button>
+      </div>
+      <!-- ===== /step-2-question-1 … /step-5-question-4 ===== -->
+
+      <!-- ===== calculating ===== -->
+      <div class="slide" id="slideCalc">
+        <div class="calc-wrap">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="calc-title" id="calcTitle"></p>
+          <div class="calc-steps" id="calcSteps"></div>
+        </div>
+      </div>
+      <!-- ===== /calculating ===== -->
+
+      <!-- ===== result-card ===== -->
+      <div class="slide" id="slideResult">
+        <div class="res-card">
+          <div class="res-top"><span class="res-badge" id="resBadge"></span></div>
+          <p class="res-kicker" id="resKicker"></p>
+          <p class="res-title" id="resTitle"></p>
+          <p class="res-sub" id="resSub"></p>
+          <div class="picks"><p class="picks-label" id="picksLabel"></p><div class="chips" id="chips"></div></div>
+        </div>
+        <a class="btn cta" id="finalCta" href="#" rel="noopener"></a>
+        <p class="res-note" id="resNote"></p>
+        <p class="how-label" id="howLabel"></p>
+        <div class="how-card" id="howCard"></div>
+        <p class="legal" id="legal"></p>
+      </div>
+      <!-- ===== /result-card ===== -->
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== loading-redirect ===== -->
+<div class="loading" id="loading" aria-hidden="true" role="status">
+  <div class="loading-box">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="loading-text" id="loadingText"></p>
+    <p class="loading-sub" id="loadingSub"></p>
+    <div class="load-track"><div class="load-fill" id="loadFill"></div></div>
+  </div>
+</div>
+<!-- ===== /loading-redirect ===== -->
+
+<script src="/quiz.js"></script>
+</body>
+</html>
